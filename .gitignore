@@ -1,0 +1,22 @@
+# Operativsystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Visual Studio Code
+.vscode/
+
+# Tillfälliga filer
+*.log
+*.tmp
+*.bak
+
+# Miljövariabler och hemligheter
+.env
+.env.*
+
+# Node.js
+node_modules/
+
+# Lokala WordPress-konfigurationer
+wp-config.php
