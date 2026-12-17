@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Front Page – Sound Studio
@@ -11,191 +10,212 @@ get_header();
 
 <main id="main-content">
 
-<!-- HERO -->
-<?php
-$hero_eyebrow = get_field('hero_eyebrow');
-$hero_title = get_field('hero_title');
-$hero_description = get_field('hero_description');
+    <!-- HERO -->
+    <?php
+    $hero_eyebrow = get_field('hero_eyebrow');
+    $hero_title = get_field('hero_title');
+    $hero_description = get_field('hero_description');
 
-$hero_image = get_field('hero_image');
-$hero_image_label = get_field('hero_image_label');
+    $hero_image = get_field('hero_image');
+    $hero_image_label = get_field('hero_image_label');
 
-$hero_button_primary_text = get_field('hero_button_primary_text');
-$hero_button_primary_url = get_field('hero_button_primary_url');
+    $hero_button_primary_text = get_field('hero_button_primary_text');
+    $hero_button_primary_url = get_field('hero_button_primary_url');
 
-$hero_button_secondary_text = get_field('hero_button_secondary_text');
-$hero_button_secondary_url = get_field('hero_button_secondary_url');
+    $hero_button_secondary_text = get_field('hero_button_secondary_text');
+    $hero_button_secondary_url = get_field('hero_button_secondary_url');
 
-// Hantera bildfältet (Image Array eller bild-ID)
-$image_url = '';
-$image_alt = '';
+    // Hantera bildfältet (Image Array eller bild-ID)
+    $image_url = '';
+    $image_alt = '';
 
-if (is_array($hero_image)) {
-    $image_url = $hero_image['url'] ?? '';
-    $image_alt = $hero_image['alt'] ?? '';
-} elseif (is_numeric($hero_image)) {
-    $image_data = wp_get_attachment_image_src($hero_image, 'full');
+    if (is_array($hero_image)) {
+        $image_url = $hero_image['url'] ?? '';
+        $image_alt = $hero_image['alt'] ?? '';
+    } elseif (is_numeric($hero_image)) {
+        $image_data = wp_get_attachment_image_src($hero_image, 'full');
 
-    if ($image_data) {
-        $image_url = $image_data[0];
-        $image_alt = get_post_meta($hero_image, '_wp_attachment_image_alt', true);
+        if ($image_data) {
+            $image_url = $image_data[0];
+            $image_alt = get_post_meta($hero_image, '_wp_attachment_image_alt', true);
+        }
     }
-}
 
-// Dela upp rubriken rad för rad
-$title_lines = preg_split('/\r\n|\r|\n/', trim((string) $hero_title));
-$last_line = array_pop($title_lines);
-?>
+    // Dela upp rubriken rad för rad
+    $title_lines = preg_split('/\r\n|\r|\n/', trim((string) $hero_title));
+    $last_line = array_pop($title_lines);
+    ?>
 
-<section class="hero" id="home">
-    <div class="container hero-grid">
+    <section class="hero" id="home">
+        <div class="container hero-grid">
 
-        <div>
-            <?php if ($hero_eyebrow) : ?>
-                <p class="eyebrow">
-                    <?php echo esc_html($hero_eyebrow); ?>
-                </p>
-            <?php endif; ?>
-
-            <?php if ($hero_title) : ?>
-                <h1>
-                    <?php foreach ($title_lines as $line) : ?>
-                        <?php echo esc_html($line); ?><br>
-                    <?php endforeach; ?>
-                    <span><?php echo esc_html($last_line); ?></span>
-                </h1>
-            <?php endif; ?>
-
-            <?php if ($hero_description) : ?>
-                <p class="hero-text">
-                    <?php echo esc_html($hero_description); ?>
-                </p>
-            <?php endif; ?>
-
-            <div class="buttons">
-                <?php if ($hero_button_primary_text && $hero_button_primary_url) : ?>
-                    <a href="<?php echo esc_url($hero_button_primary_url); ?>" class="button purple">
-                        <?php echo esc_html($hero_button_primary_text); ?> ↗
-                    </a>
+            <div>
+                <?php if ($hero_eyebrow): ?>
+                    <p class="eyebrow">
+                        <?php echo esc_html($hero_eyebrow); ?>
+                    </p>
                 <?php endif; ?>
 
-                <?php if ($hero_button_secondary_text && $hero_button_secondary_url) : ?>
-                    <a href="<?php echo esc_url($hero_button_secondary_url); ?>" class="button outline">
-                        <?php echo esc_html($hero_button_secondary_text); ?> →
-                    </a>
+                <?php if ($hero_title): ?>
+                    <h1>
+                        <?php foreach ($title_lines as $line): ?>
+                            <?php echo esc_html($line); ?><br>
+                        <?php endforeach; ?>
+                        <span><?php echo esc_html($last_line); ?></span>
+                    </h1>
                 <?php endif; ?>
+
+                <?php if ($hero_description): ?>
+                    <p class="hero-text">
+                        <?php echo esc_html($hero_description); ?>
+                    </p>
+                <?php endif; ?>
+
+                <div class="buttons">
+                    <?php if ($hero_button_primary_text && $hero_button_primary_url): ?>
+                        <a href="<?php echo esc_url($hero_button_primary_url); ?>" class="button purple">
+                            <?php echo esc_html($hero_button_primary_text); ?> ↗
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if ($hero_button_secondary_text && $hero_button_secondary_url): ?>
+                        <a href="<?php echo esc_url($hero_button_secondary_url); ?>" class="button outline">
+                            <?php echo esc_html($hero_button_secondary_text); ?> →
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
+
+            <?php if ($image_url): ?>
+                <div class="hero-image">
+                    <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>">
+
+                    <?php if ($hero_image_label): ?>
+                        <span class="image-label">
+                            <?php echo esc_html($hero_image_label); ?>
+                        </span>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+
         </div>
-
-        <?php if ($image_url) : ?>
-            <div class="hero-image">
-                <img
-                    src="<?php echo esc_url($image_url); ?>"
-                    alt="<?php echo esc_attr($image_alt); ?>"
-                >
-
-                <?php if ($hero_image_label) : ?>
-                    <span class="image-label">
-                        <?php echo esc_html($hero_image_label); ?>
-                    </span>
-                <?php endif; ?>
-            </div>
-        <?php endif; ?>
-
-    </div>
-</section>
+    </section>
 
 
     <!-- SERVICES -->
     <section class="services section" id="services">
         <div class="container">
 
-            <div class="intro">
-                <p class="eyebrow">01 / WHAT WE DO</p>
+            <?php
+            $services_eyebrow = get_field('services_eyebrow');
+            $services_intro = get_field('services_intro');
+            $services_heading = get_field('services_heading');
+            ?>
 
-                <p>
-                    From the first take to the final master.
-                    Everything you need to bring your music to life.
-                </p>
+            <div class="intro">
+                <?php if ($services_eyebrow): ?>
+                    <p class="eyebrow">
+                        <?php echo esc_html($services_eyebrow); ?>
+                    </p>
+                <?php endif; ?>
+
+                <?php if ($services_intro): ?>
+                    <p>
+                        <?php echo esc_html($services_intro); ?>
+                    </p>
+                <?php endif; ?>
             </div>
 
-            <h2>
-                FROM FIRST TAKE<br>
-                TO FINAL MASTER.
-            </h2>
+            <?php if ($services_heading): ?>
+                <h2>
+                    <?php echo nl2br(esc_html($services_heading)); ?>
+                </h2>
+            <?php endif; ?>
 
             <div class="service-grid">
 
-                <article class="service-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=85"
-                        alt="Inspelning"
-                    >
+                <?php
+                $service_query = new WP_Query(array(
+                    'post_type' => 'service',
+                    'post_status' => 'publish',
+                    'posts_per_page' => -1,
+                    'orderby' => 'menu_order title',
+                    'order' => 'ASC'
+                ));
 
-                    <div class="card-content">
-                        <small>01 / RECORDING</small>
-                        <h3>Inspelning</h3>
+                if ($service_query->have_posts()):
 
-                        <p>
-                            Professionell inspelning av sång,
-                            instrument och musik i våra inspelningsrum.
-                        </p>
-                    </div>
-                </article>
+                    while ($service_query->have_posts()):
+                        $service_query->the_post();
 
+                        $service_id = get_the_ID();
 
-                <article class="service-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=85"
-                        alt="Musikproduktion"
-                    >
+                        // ACF-fält
+                        $service_number = get_field('service_number', $service_id);
+                        $service_category = get_field('service_category', $service_id);
+                        $service_description = get_field('service_short_description', $service_id);
+                        $service_button_text = get_field('service_button_text', $service_id);
+                        $service_button_url = get_field('service_button_url', $service_id);
 
-                    <div class="card-content">
-                        <small>02 / PRODUCTION</small>
-                        <h3>Musikproduktion</h3>
+                        // Reservlösning om kort beskrivning saknas
+                        if (!$service_description) {
+                            $service_description = get_the_excerpt();
+                        }
+                        ?>
 
-                        <p>
-                            Vi hjälper dig att skapa, arrangera
-                            och utveckla musik från idé till färdig produktion.
-                        </p>
-                    </div>
-                </article>
+                        <article class="service-card">
 
+                            <?php if (has_post_thumbnail()): ?>
+                                <?php
+                                the_post_thumbnail('large', array(
+                                    'alt' => get_the_title()
+                                ));
+                                ?>
+                            <?php endif; ?>
 
-                <article class="service-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=85"
-                        alt="Mixning"
-                    >
+                            <div class="card-content">
 
-                    <div class="card-content">
-                        <small>03 / MIXING</small>
-                        <h3>Mixning</h3>
+                                <small>
+                                    <?php
+                                    echo esc_html($service_number ?: '—');
+                                    ?>
 
-                        <p>
-                            Vi balanserar och bearbetar ljudspåren
-                            för ett professionellt och kraftfullt ljud.
-                        </p>
-                    </div>
-                </article>
+                                    /
 
+                                    <?php
+                                    echo esc_html($service_category ?: 'SERVICE');
+                                    ?>
+                                </small>
 
-                <article class="service-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=85"
-                        alt="Mastering"
-                    >
+                                <h3><?php the_title(); ?></h3>
 
-                    <div class="card-content">
-                        <small>04 / MASTERING</small>
-                        <h3>Mastering</h3>
+                                <?php if ($service_description): ?>
+                                    <p>
+                                        <?php echo esc_html($service_description); ?>
+                                    </p>
+                                <?php endif; ?>
 
-                        <p>
-                            Den sista ljudbearbetningen som förbereder
-                            musiken för publicering och distribution.
-                        </p>
-                    </div>
-                </article>
+                                <?php if ($service_button_text && $service_button_url): ?>
+                                    <a href="<?php echo esc_url($service_button_url); ?>" class="button outline">
+                                        <?php echo esc_html($service_button_text); ?> →
+                                    </a>
+                                <?php endif; ?>
+
+                            </div>
+
+                        </article>
+
+                        <?php
+                    endwhile;
+
+                    wp_reset_postdata();
+
+                else:
+                    ?>
+
+                    <p>Inga tjänster har publicerats ännu.</p>
+
+                <?php endif; ?>
 
             </div>
         </div>
@@ -206,10 +226,8 @@ $last_line = array_pop($title_lines);
     <section class="about section" id="about">
         <div class="container about-grid">
 
-            <img
-                src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=1200&q=85"
-                alt="Musikproducent i studio"
-            >
+            <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=1200&q=85"
+                alt="Musikproducent i studio">
 
             <div>
                 <p class="eyebrow">02 / ABOUT SOUND STUDIO</p>
@@ -257,10 +275,8 @@ $last_line = array_pop($title_lines);
             <div class="gallery">
 
                 <div class="gallery-main">
-                    <img
-                        src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85"
-                        alt="Sound Studios huvudsakliga inspelningsrum"
-                    >
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85"
+                        alt="Sound Studios huvudsakliga inspelningsrum">
 
                     <span>01 / MAIN ROOM</span>
                 </div>
@@ -268,19 +284,15 @@ $last_line = array_pop($title_lines);
                 <div class="gallery-side">
 
                     <div class="gallery-item">
-                        <img
-                            src="https://images.unsplash.com/photo-1593078166034-9c7f7e6a3b8c?auto=format&fit=crop&w=900&q=85"
-                            alt="Professionellt kontrollrum"
-                        >
+                        <img src="https://images.unsplash.com/photo-1593078166034-9c7f7e6a3b8c?auto=format&fit=crop&w=900&q=85"
+                            alt="Professionellt kontrollrum">
 
                         <span>02 / CONTROL ROOM</span>
                     </div>
 
                     <div class="gallery-item">
-                        <img
-                            src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85"
-                            alt="Inspelningsutrustning"
-                        >
+                        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85"
+                            alt="Inspelningsutrustning">
 
                         <span>03 / RECORDING ROOM</span>
                     </div>
@@ -312,10 +324,8 @@ $last_line = array_pop($title_lines);
             <div class="news-grid">
 
                 <article class="news-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=85"
-                        alt="Studio session"
-                    >
+                    <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=85"
+                        alt="Studio session">
 
                     <div>
                         <small>STUDIO LIFE / 01</small>
@@ -331,10 +341,8 @@ $last_line = array_pop($title_lines);
 
 
                 <article class="news-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=85"
-                        alt="Analog utrustning"
-                    >
+                    <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=85"
+                        alt="Analog utrustning">
 
                     <div>
                         <small>PRODUCTION / 02</small>
@@ -350,10 +358,8 @@ $last_line = array_pop($title_lines);
 
 
                 <article class="news-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85"
-                        alt="Hörlurar"
-                    >
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85"
+                        alt="Hörlurar">
 
                     <div>
                         <small>GUIDES / 03</small>
