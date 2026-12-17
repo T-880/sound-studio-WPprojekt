@@ -1,0 +1,72 @@
+/* =================================
+   SOUND STUDIO – SIDFOT
+================================= */
+
+/* Huvudsektion för sidfoten */
+
+.footer {
+    background: var(--bg-light);
+    border-top: 1px solid var(--border);
+    padding: 50px 0 20px;
+}
+
+/* Rutnät med sidfotens innehåll */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+/* Beskrivande text i sidfoten */
+
+.footer-grid p {
+    max-width: 240px;
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+/* Rubriker i sidfotens kolumner */
+
+.footer-grid h4 {
+    color: var(--purple-light);
+    font-size: 9px;
+    margin-bottom: 18px;
+}
+
+/* Länkkolumner */
+
+.footer-grid > div:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Länkar i sidfoten */
+
+.footer-grid > div > a:not(.logo) {
+    color: var(--text);
+    font-size: 10px;
+}
+
+.footer-grid a:hover {
+    color: var(--purple-light);
+}
+
+/* Nedersta delen av sidfoten */
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 19px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Copyright och kompletterande information */
+
+.footer-bottom p {
+    font-size: 8px;
+    letter-spacing: .8px;
+}
