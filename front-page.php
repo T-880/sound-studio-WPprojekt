@@ -404,78 +404,131 @@ get_header();
 
 
     <!-- NEWS -->
+    <?php
+    $news_eyebrow = get_field('news_eyebrow');
+    $news_heading = get_field('news_heading');
+    $news_button_text = get_field('news_button_text');
+    $news_button_url = get_field('news_button_url');
+
+    // Hämta de tre senaste publicerade inläggen
+    $news_query = new WP_Query(array(
+        'post_type' => 'post',
+        'post_status' => 'publish',
+        'posts_per_page' => 3,
+        'orderby' => 'date',
+        'order' => 'DESC'
+    ));
+    ?>
+
     <section class="news section" id="news">
         <div class="container">
 
             <div class="news-heading">
 
                 <div>
-                    <p class="eyebrow">04 / LATEST UPDATES</p>
-                    <h2>LATEST NEWS.</h2>
+                    <?php if ($news_eyebrow): ?>
+                        <p class="eyebrow">
+                            <?php echo esc_html($news_eyebrow); ?>
+                        </p>
+                    <?php endif; ?>
+
+                    <?php if ($news_heading): ?>
+                        <h2><?php echo esc_html($news_heading); ?></h2>
+                    <?php endif; ?>
                 </div>
 
-                <a href="#news" class="button outline">
-                    VIEW ALL NEWS →
-                </a>
+                <?php if ($news_button_text): ?>
+                    <a
+                        href="<?php echo esc_url($news_button_url ?: '#news'); ?>"
+                        class="button outline">
+                        <?php echo esc_html($news_button_text); ?> →
+                    </a>
+                <?php endif; ?>
 
             </div>
 
             <div class="news-grid">
 
-                <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=800&q=85"
-                        alt="Studio session">
+                <?php if ($news_query->have_posts()): ?>
 
-                    <div>
-                        <small>STUDIO LIFE / 01</small>
+                    <?php
+                    $news_number = 1;
 
-                        <h3>Inside a live room session</h3>
+                    while ($news_query->have_posts()):
+                        $news_query->the_post();
 
-                        <p>
-                            A closer look at how we capture authentic
-                            performances in the studio.
-                        </p>
-                    </div>
-                </article>
+                        $categories = get_the_category();
+                        $news_category = !empty($categories)
+                            ? $categories[0]->name
+                            : 'NEWS';
 
+                        $news_excerpt = get_the_excerpt();
 
-                <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=85"
-                        alt="Analog utrustning">
+                        if (!$news_excerpt) {
+                            $news_excerpt = wp_trim_words(
+                                wp_strip_all_tags(get_the_content()),
+                                24
+                            );
+                        }
 
-                    <div>
-                        <small>PRODUCTION / 02</small>
+                        $thumbnail_id = get_post_thumbnail_id();
+                        $thumbnail_alt = $thumbnail_id
+                            ? get_post_meta($thumbnail_id, '_wp_attachment_image_alt', true)
+                            : '';
 
-                        <h3>Why we still reach for analog</h3>
+                        if (!$thumbnail_alt) {
+                            $thumbnail_alt = get_the_title();
+                        }
+                        ?>
 
-                        <p>
-                            Discover the character and warmth of
-                            classic recording equipment.
-                        </p>
-                    </div>
-                </article>
+                        <article class="news-card">
 
+                            <?php if (has_post_thumbnail()): ?>
+                                <?php
+                                the_post_thumbnail('large', array(
+                                    'alt' => $thumbnail_alt
+                                ));
+                                ?>
+                            <?php endif; ?>
 
-                <article class="news-card">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85"
-                        alt="Hörlurar">
+                            <div>
+                                <small>
+                                    <?php echo esc_html(strtoupper($news_category)); ?>
+                                    /
+                                    <?php echo esc_html(sprintf('%02d', $news_number)); ?>
+                                </small>
 
-                    <div>
-                        <small>GUIDES / 03</small>
+                                <h3>
+                                    <a href="<?php echo esc_url(get_permalink()); ?>">
+                                        <?php the_title(); ?>
+                                    </a>
+                                </h3>
 
-                        <h3>Preparing for your first session</h3>
+                                <?php if ($news_excerpt): ?>
+                                    <p>
+                                        <?php echo esc_html($news_excerpt); ?>
+                                    </p>
+                                <?php endif; ?>
+                            </div>
 
-                        <p>
-                            Everything you need to know before your
-                            first recording session.
-                        </p>
-                    </div>
-                </article>
+                        </article>
+
+                        <?php
+                        $news_number++;
+                    endwhile;
+
+                    wp_reset_postdata();
+
+                else:
+                    ?>
+
+                    <p>Inga nyheter har publicerats ännu.</p>
+
+                <?php endif; ?>
 
             </div>
         </div>
     </section>
-
 
     <!-- CONTACT -->
     <section class="contact-section" id="contact">
