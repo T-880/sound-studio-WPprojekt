@@ -55,13 +55,25 @@ function sound_studio_enqueue_styles() {
         null
     );
 
-    // Temats huvudsakliga CSS.
+    // WordPress-temats grundläggande stylesheet.
     wp_enqueue_style(
         'sound-studio-style',
-        get_template_directory_uri() . '/css/style.css',
+        get_stylesheet_uri(),
         array('sound-studio-google-fonts'),
-        '1.0.0'
+        wp_get_theme()->get('Version')
     );
+
+    // Webbplatsens huvudsakliga design.
+    $css_file = get_template_directory() . '/css/style.css';
+
+    if (file_exists($css_file)) {
+        wp_enqueue_style(
+            'sound-studio-main-style',
+            get_template_directory_uri() . '/css/style.css',
+            array('sound-studio-style'),
+            filemtime($css_file)
+        );
+    }
 }
 add_action('wp_enqueue_scripts', 'sound_studio_enqueue_styles');
 
@@ -71,13 +83,16 @@ add_action('wp_enqueue_scripts', 'sound_studio_enqueue_styles');
  */
 function sound_studio_enqueue_scripts() {
 
-    wp_enqueue_script(
-        'sound-studio-main',
-        get_template_directory_uri() . '/js/main.js',
-        array(),
-        '1.0.0',
-        true
-    );
+    $js_file = get_template_directory() . '/js/main.js';
 
+    if (file_exists($js_file)) {
+        wp_enqueue_script(
+            'sound-studio-main',
+            get_template_directory_uri() . '/js/main.js',
+            array(),
+            filemtime($js_file),
+            true
+        );
+    }
 }
 add_action('wp_enqueue_scripts', 'sound_studio_enqueue_scripts');
