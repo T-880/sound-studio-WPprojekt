@@ -11,6 +11,11 @@
 /**
  * 1. Grundläggande temainställningar
  */
+
+/**
+ * Laddar temats funktioner för egna innehållstyper.
+ */
+require_once get_template_directory() . '/inc/post-types.php';
 function sound_studio_setup() {
 
     // WordPress hanterar sidtitlar automatiskt.
