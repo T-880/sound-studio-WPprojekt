@@ -19,34 +19,29 @@
 
     <div class="container nav">
 
-        <!-- LOGOTYP -->
-        <a href="<?php echo esc_url(home_url('/')); ?>"
-           class="logo"
-           aria-label="Sound Studio – startsida">
-
-            <span aria-hidden="true">◈</span>
-            SOUND STUDIO
-
+        <!-- LOGO -->
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="logo">
+            <span>◈</span> SOUND STUDIO
         </a>
 
-        <!-- MOBILMENY -->
+        <!-- MOBILE MENU BUTTON -->
         <button
             class="menu-toggle"
-            type="button"
             aria-label="Öppna meny"
             aria-expanded="false"
             aria-controls="site-navigation"
+            type="button"
         >
             <span></span>
             <span></span>
             <span></span>
         </button>
 
-        <!-- HUVUDNAVIGATION -->
+        <!-- MAIN NAVIGATION -->
         <nav
             id="site-navigation"
             class="main-navigation"
-            aria-label="Huvudnavigation"
+            aria-label="Huvudmeny"
         >
 
             <?php
@@ -60,9 +55,9 @@
 
         </nav>
 
-        <!-- BOKNINGSKNAPP -->
+        <!-- BOOKING BUTTON -->
         <a
-            href="<?php echo esc_url(home_url('/contact/')); ?>"
+            href="<?php echo esc_url(home_url('/kontakt/')); ?>"
             class="small-button"
         >
             BOOK A SESSION ↗
