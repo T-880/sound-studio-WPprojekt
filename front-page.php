@@ -293,43 +293,108 @@ get_header();
 
 
     <!-- THE STUDIO -->
+    <?php
+    $studio_eyebrow = get_field('studio_eyebrow');
+    $studio_intro = get_field('studio_intro');
+    $studio_heading = get_field('studio_heading');
+
+    $studio_main_image = get_field('studio_main_image');
+    $studio_main_label = get_field('studio_main_label');
+
+    $studio_control_image = get_field('studio_control_image');
+    $studio_control_label = get_field('studio_control_label');
+
+    $studio_recording_image = get_field('studio_recording_image');
+    $studio_recording_label = get_field('studio_recording_label');
+
+    // Funktion för att hantera ACF-bilder
+    $get_studio_image = function ($image) {
+        if (is_array($image)) {
+            return array(
+                'url' => $image['url'] ?? '',
+                'alt' => $image['alt'] ?? ''
+            );
+        }
+
+        if (is_numeric($image)) {
+            $image_data = wp_get_attachment_image_src($image, 'full');
+
+            if ($image_data) {
+                return array(
+                    'url' => $image_data[0],
+                    'alt' => get_post_meta($image, '_wp_attachment_image_alt', true)
+                );
+            }
+        }
+
+        return array(
+            'url' => '',
+            'alt' => ''
+        );
+    };
+
+    $main_image_data = $get_studio_image($studio_main_image);
+    $control_image_data = $get_studio_image($studio_control_image);
+    $recording_image_data = $get_studio_image($studio_recording_image);
+    ?>
+
     <section class="studio section" id="studio">
         <div class="container">
 
             <div class="intro">
-                <p class="eyebrow">03 / THE STUDIO</p>
+                <?php if ($studio_eyebrow): ?>
+                    <p class="eyebrow">
+                        <?php echo esc_html($studio_eyebrow); ?>
+                    </p>
+                <?php endif; ?>
 
-                <p>
-                    Designed for creativity. Equipped for professional sound.
-                </p>
+                <?php if ($studio_intro): ?>
+                    <p>
+                        <?php echo esc_html($studio_intro); ?>
+                    </p>
+                <?php endif; ?>
             </div>
 
-            <h2>BUILT FOR GREAT SOUND.</h2>
+            <?php if ($studio_heading): ?>
+                <h2><?php echo esc_html($studio_heading); ?></h2>
+            <?php endif; ?>
 
             <div class="gallery">
 
-                <div class="gallery-main">
-                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85"
-                        alt="Sound Studios huvudsakliga inspelningsrum">
+                <?php if ($main_image_data['url']): ?>
+                    <div class="gallery-main">
+                        <img src="<?php echo esc_url($main_image_data['url']); ?>"
+                            alt="<?php echo esc_attr($main_image_data['alt']); ?>">
 
-                    <span>01 / MAIN ROOM</span>
-                </div>
+                        <?php if ($studio_main_label): ?>
+                            <span><?php echo esc_html($studio_main_label); ?></span>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
 
                 <div class="gallery-side">
 
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1593078166034-9c7f7e6a3b8c?auto=format&fit=crop&w=900&q=85"
-                            alt="Professionellt kontrollrum">
+                    <?php if ($control_image_data['url']): ?>
+                        <div class="gallery-item">
+                            <img src="<?php echo esc_url($control_image_data['url']); ?>"
+                                alt="<?php echo esc_attr($control_image_data['alt']); ?>">
 
-                        <span>02 / CONTROL ROOM</span>
-                    </div>
+                            <?php if ($studio_control_label): ?>
+                                <span><?php echo esc_html($studio_control_label); ?></span>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
 
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85"
-                            alt="Inspelningsutrustning">
+                    <?php if ($recording_image_data['url']): ?>
+                        <div class="gallery-item">
+                            <img src="<?php echo esc_url($recording_image_data['url']); ?>"
+                                alt="<?php echo esc_attr($recording_image_data['alt']); ?>">
 
-                        <span>03 / RECORDING ROOM</span>
-                    </div>
+                            <?php if ($studio_recording_label): ?>
+                                <span><?php echo esc_html($studio_recording_label); ?></span>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
 
                 </div>
 
