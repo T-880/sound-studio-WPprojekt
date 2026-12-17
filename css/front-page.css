@@ -1,0 +1,386 @@
+/* =================================
+   SOUND STUDIO – STARTSIDAN
+================================= */
+
+
+/* =================================
+   1. HERO – INTRODUKTION
+================================= */
+
+.hero {
+    padding: 75px 0 90px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero .eyebrow {
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(52px, 6.3vw, 76px);
+    line-height: .92;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    color: var(--purple-light);
+}
+
+.hero-text {
+    max-width: 380px;
+    font-size: 12px;
+    margin: 24px 0;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Huvudbild i hero-sektionen */
+
+.hero-image {
+    height: 365px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Bildtext längst ned på hero-bilden */
+
+.image-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 13px;
+    background: rgba(10, 10, 15, .8);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   2. TJÄNSTER
+================================= */
+
+.services {
+    background: var(--bg-light);
+    padding: 75px 0 90px;
+}
+
+/* Introduktion ovanför sektionens rubrik */
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.intro p:last-child {
+    max-width: 260px;
+    font-size: 10px;
+}
+
+/* Rubrik för tjänster och studiogalleri */
+
+.services h2,
+.studio h2 {
+    font-size: 39px;
+    margin-bottom: 30px;
+}
+
+/* Rutnät med tjänstekort */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* Enskilt tjänstekort */
+
+.service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+/* Bilder i tjänstekorten */
+
+.service-card img {
+    height: 155px;
+    object-fit: cover;
+}
+
+/* Innehåll i tjänstekorten */
+
+.card-content {
+    padding: 16px 14px;
+}
+
+.card-content small,
+.news-card small {
+    color: var(--purple-light);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.card-content h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.card-content p {
+    font-size: 10px;
+    min-height: 70px;
+}
+
+
+/* =================================
+   3. OM FÖRETAGET
+================================= */
+
+.about {
+    background: #15151a;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 60px;
+}
+
+/* Bild i företagspresentationen */
+
+.about-grid > img {
+    height: 330px;
+    object-fit: cover;
+}
+
+/* Rubrik och introduktion */
+
+.about-grid .eyebrow {
+    margin-bottom: 18px;
+}
+
+.about-grid h2 {
+    font-size: clamp(30px, 3.5vw, 42px);
+    margin-bottom: 20px;
+}
+
+/* Brödtext i företagspresentationen */
+
+.about-grid p:not(.eyebrow) {
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+/* Knapp i företagspresentationen */
+
+.about-grid .button {
+    margin-top: 10px;
+}
+
+
+/* =================================
+   4. STUDIOGALLERI
+================================= */
+
+.studio {
+    background: var(--bg-light);
+}
+
+/* Huvudlayout för galleriet */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 360px;
+    gap: 14px;
+    width: 100%;
+}
+
+/* Bildbehållare */
+
+.gallery-main,
+.gallery-item {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Bilder i galleriet */
+
+.gallery-main img,
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s ease;
+}
+
+/* Förstoringsanimation när muspekaren förs över bilden */
+
+.gallery-main:hover img,
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+/* De två mindre bilderna */
+
+.gallery-side {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    min-width: 0;
+    min-height: 0;
+    gap: 14px;
+}
+
+/* Bildtexter i galleriet */
+
+.gallery-main span,
+.gallery-item span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 13px;
+    background: rgba(10, 10, 15, .8);
+    color: white;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   5. NYHETER
+================================= */
+
+.news {
+    background: var(--bg);
+}
+
+/* Rubrik och knapp ovanför nyheterna */
+
+.news-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+}
+
+.news-heading h2 {
+    margin-top: 10px;
+    font-size: 39px;
+}
+
+/* Rutnät med nyhetskort */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Enskilt nyhetskort */
+
+.news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+/* Nyhetsbilder */
+
+.news-card img {
+    height: 175px;
+    object-fit: cover;
+}
+
+/* Innehåll i nyhetskorten */
+
+.news-card div {
+    padding: 17px;
+}
+
+.news-card h3 {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.news-card p {
+    font-size: 10px;
+}
+
+
+/* =================================
+   6. KONTAKTSEKTION
+================================= */
+
+.contact-section {
+    padding: 0 0 75px;
+}
+
+/* Kontaktsektionens huvudbehållare */
+
+.contact-box {
+    min-height: 205px;
+    padding: 35px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background:
+        radial-gradient(
+            ellipse at 82% 50%,
+            #51317c 0%,
+            transparent 45%
+        ),
+        #21152f;
+
+    border: 1px solid #38264d;
+}
+
+/* Introduktionstext */
+
+.contact-box .eyebrow {
+    margin-bottom: 13px;
+}
+
+/* Kontaktsektionens rubrik */
+
+.contact-box h2 {
+    font-size: clamp(29px, 3.5vw, 40px);
+    line-height: 1.02;
+}
+
+/* Beskrivande text */
+
+.contact-box p:last-child {
+    margin-top: 12px;
+    font-size: 10px;
+}
