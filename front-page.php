@@ -223,35 +223,69 @@ get_header();
 
 
     <!-- ABOUT -->
+    <?php
+    $about_eyebrow = get_field('about_eyebrow');
+    $about_heading = get_field('about_heading');
+    $about_description_1 = get_field('about_description_1');
+    $about_description_2 = get_field('about_description_2');
+    $about_image = get_field('about_image');
+    $about_button_text = get_field('about_button_text');
+    $about_button_url = get_field('about_button_url');
+
+    // Hantera ACF-bilden
+    $about_image_url = '';
+    $about_image_alt = '';
+
+    if (is_array($about_image)) {
+        $about_image_url = $about_image['url'] ?? '';
+        $about_image_alt = $about_image['alt'] ?? '';
+    } elseif (is_numeric($about_image)) {
+        $about_image_data = wp_get_attachment_image_src($about_image, 'full');
+
+        if ($about_image_data) {
+            $about_image_url = $about_image_data[0];
+            $about_image_alt = get_post_meta($about_image, '_wp_attachment_image_alt', true);
+        }
+    }
+    ?>
+
     <section class="about section" id="about">
         <div class="container about-grid">
 
-            <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=1200&q=85"
-                alt="Musikproducent i studio">
+            <?php if ($about_image_url): ?>
+                <img src="<?php echo esc_url($about_image_url); ?>" alt="<?php echo esc_attr($about_image_alt); ?>">
+            <?php endif; ?>
 
             <div>
-                <p class="eyebrow">02 / ABOUT SOUND STUDIO</p>
+                <?php if ($about_eyebrow): ?>
+                    <p class="eyebrow">
+                        <?php echo esc_html($about_eyebrow); ?>
+                    </p>
+                <?php endif; ?>
 
-                <h2>
-                    MORE THAN JUST A<br>
-                    RECORDING STUDIO.
-                </h2>
+                <?php if ($about_heading): ?>
+                    <h2>
+                        <?php echo nl2br(esc_html($about_heading)); ?>
+                    </h2>
+                <?php endif; ?>
 
-                <p>
-                    Sound Studio is a creative space built for artists,
-                    musicians and music producers. We believe that great
-                    music deserves a great environment.
-                </p>
+                <?php if ($about_description_1): ?>
+                    <p>
+                        <?php echo esc_html($about_description_1); ?>
+                    </p>
+                <?php endif; ?>
 
-                <p>
-                    Whether you're recording your first song, producing
-                    an album or developing your sound, we're here to help
-                    turn your vision into reality.
-                </p>
+                <?php if ($about_description_2): ?>
+                    <p>
+                        <?php echo esc_html($about_description_2); ?>
+                    </p>
+                <?php endif; ?>
 
-                <a href="#contact" class="button outline">
-                    DISCOVER MORE →
-                </a>
+                <?php if ($about_button_text && $about_button_url): ?>
+                    <a href="<?php echo esc_url($about_button_url); ?>" class="button outline">
+                        <?php echo esc_html($about_button_text); ?> →
+                    </a>
+                <?php endif; ?>
             </div>
 
         </div>
