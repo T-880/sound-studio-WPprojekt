@@ -11,16 +11,28 @@
 
 <?php wp_body_open(); ?>
 
+<a class="skip-link" href="#main-content">
+    Hoppa till innehållet
+</a>
+
 <header class="header">
 
     <div class="container nav">
 
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="logo">
-            <span>◈</span> SOUND STUDIO
+        <!-- LOGOTYP -->
+        <a href="<?php echo esc_url(home_url('/')); ?>"
+           class="logo"
+           aria-label="Sound Studio – startsida">
+
+            <span aria-hidden="true">◈</span>
+            SOUND STUDIO
+
         </a>
 
+        <!-- MOBILMENY -->
         <button
             class="menu-toggle"
+            type="button"
             aria-label="Öppna meny"
             aria-expanded="false"
             aria-controls="site-navigation"
@@ -30,7 +42,12 @@
             <span></span>
         </button>
 
-        <nav id="site-navigation" class="main-navigation">
+        <!-- HUVUDNAVIGATION -->
+        <nav
+            id="site-navigation"
+            class="main-navigation"
+            aria-label="Huvudnavigation"
+        >
 
             <?php
             wp_nav_menu(array(
@@ -43,13 +60,14 @@
 
         </nav>
 
-        <a href="<?php echo esc_url(home_url('/kontakt/')); ?>"
-           class="small-button">
+        <!-- BOKNINGSKNAPP -->
+        <a
+            href="<?php echo esc_url(home_url('/contact/')); ?>"
+            class="small-button"
+        >
             BOOK A SESSION ↗
         </a>
 
     </div>
 
 </header>
-</body>
-</html>
