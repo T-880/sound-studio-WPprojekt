@@ -1,0 +1,240 @@
+/* =================================
+   SOUND STUDIO – RESPONSIV DESIGN
+================================= */
+
+
+/* =================================
+   1. SURFPLATTA
+================================= */
+
+@media (max-width: 900px) {
+
+    /* Startsida */
+
+    .hero-grid {
+        gap: 25px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Studiogalleri */
+
+    .gallery {
+        grid-template-columns: 1.2fr 1fr;
+        grid-template-rows: 300px;
+    }
+
+    /* Sidfot */
+
+    .footer-grid {
+        gap: 25px;
+    }
+}
+
+
+/* =================================
+   2. MOBIL
+================================= */
+
+@media (max-width: 650px) {
+
+    /* Gemensamma sektioner */
+
+    .section {
+        padding: 60px 0;
+    }
+
+
+    /* HEADER OCH MOBILNAVIGATION */
+
+    .header {
+        min-height: 62px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .main-navigation {
+        display: none;
+        width: 100%;
+        order: 3;
+        margin: 0;
+    }
+
+    .main-navigation.is-open {
+        display: block;
+    }
+
+    .primary-menu {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    .primary-menu li {
+        width: 100%;
+    }
+
+    .primary-menu a {
+        display: block;
+        padding: 12px 0;
+        font-size: 13px;
+    }
+
+    .small-button {
+        order: 4;
+        width: 100%;
+        text-align: center;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        padding: 50px 0 65px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero-image {
+        height: 250px;
+    }
+
+
+    /* TJÄNSTER */
+
+    .intro {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .service-card img {
+        height: 125px;
+    }
+
+    .card-content {
+        padding: 12px 10px;
+    }
+
+    .card-content h3 {
+        font-size: 14px;
+    }
+
+    .card-content p {
+        font-size: 9px;
+        min-height: 85px;
+    }
+
+
+    /* OM FÖRETAGET */
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-grid > img {
+        height: 250px;
+    }
+
+
+    /* STUDIOGALLERI */
+
+    .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: 240px 280px;
+    }
+
+    .gallery-side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 280px;
+        gap: 10px;
+    }
+
+
+    /* NYHETER */
+
+    .news-heading {
+        gap: 10px;
+    }
+
+    .news-heading h2 {
+        font-size: 30px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-card img {
+        height: 190px;
+    }
+
+
+    /* KONTAKT */
+
+    .contact-box {
+        padding: 28px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .contact-box h2 {
+        font-size: 31px;
+    }
+
+
+    /* SIDFOT */
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* =================================
+   3. MINSKAD ANIMATION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

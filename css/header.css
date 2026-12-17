@@ -75,7 +75,7 @@
     background: #8750dc;
 }
 
-/* mobil navgations knapp*/
+/* mobil navigationsknapp */
 
 .menu-toggle {
     display: none;
@@ -90,53 +90,4 @@
     height: 2px;
     margin: 5px;
     background: var(--white);
-}
-
-/* mobile navigation */
-
-@media (max-width: 650px) {
-
-    .nav {
-        flex-wrap: wrap;
-        padding: 12px 0;
-    }
-
-    .menu-toggle {
-        display: block;
-        margin-left: auto;
-    }
-
-    .main-navigation {
-        display: none;
-        width: 100%;
-        order: 3;
-        margin: 0;
-    }
-
-    .main-navigation.is-open {
-        display: block;
-    }
-
-    .primary-menu {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        padding: 10px 0;
-    }
-
-    .primary-menu li {
-        width: 100%;
-    }
-
-    .primary-menu a {
-        display: block;
-        padding: 12px 0;
-        font-size: 13px;
-    }
-
-    .small-button {
-        order: 4;
-        width: 100%;
-        text-align: center;
-    }
 }
