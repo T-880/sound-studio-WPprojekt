@@ -11,48 +11,99 @@ get_header();
 
 <main id="main-content">
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="container hero-grid">
+<!-- HERO -->
+<?php
+$hero_eyebrow = get_field('hero_eyebrow');
+$hero_title = get_field('hero_title');
+$hero_description = get_field('hero_description');
 
-            <div>
-                <p class="eyebrow">WELCOME TO SOUND STUDIO</p>
+$hero_image = get_field('hero_image');
+$hero_image_label = get_field('hero_image_label');
 
-                <h1>
-                    WHERE MUSIC<br>
-                    COMES TO<br>
-                    <span>LIFE.</span>
-                </h1>
+$hero_button_primary_text = get_field('hero_button_primary_text');
+$hero_button_primary_url = get_field('hero_button_primary_url');
 
-                <p class="hero-text">
-                    Professional recording, music production, mixing
-                    and mastering. Your sound. Our passion.
+$hero_button_secondary_text = get_field('hero_button_secondary_text');
+$hero_button_secondary_url = get_field('hero_button_secondary_url');
+
+// Hantera bildfältet (Image Array eller bild-ID)
+$image_url = '';
+$image_alt = '';
+
+if (is_array($hero_image)) {
+    $image_url = $hero_image['url'] ?? '';
+    $image_alt = $hero_image['alt'] ?? '';
+} elseif (is_numeric($hero_image)) {
+    $image_data = wp_get_attachment_image_src($hero_image, 'full');
+
+    if ($image_data) {
+        $image_url = $image_data[0];
+        $image_alt = get_post_meta($hero_image, '_wp_attachment_image_alt', true);
+    }
+}
+
+// Dela upp rubriken rad för rad
+$title_lines = preg_split('/\r\n|\r|\n/', trim((string) $hero_title));
+$last_line = array_pop($title_lines);
+?>
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div>
+            <?php if ($hero_eyebrow) : ?>
+                <p class="eyebrow">
+                    <?php echo esc_html($hero_eyebrow); ?>
                 </p>
+            <?php endif; ?>
 
-                <div class="buttons">
-                    <a href="#contact" class="button purple">
-                        BOOK YOUR SESSION ↗
-                    </a>
+            <?php if ($hero_title) : ?>
+                <h1>
+                    <?php foreach ($title_lines as $line) : ?>
+                        <?php echo esc_html($line); ?><br>
+                    <?php endforeach; ?>
+                    <span><?php echo esc_html($last_line); ?></span>
+                </h1>
+            <?php endif; ?>
 
-                    <a href="#studio" class="button outline">
-                        EXPLORE STUDIO →
+            <?php if ($hero_description) : ?>
+                <p class="hero-text">
+                    <?php echo esc_html($hero_description); ?>
+                </p>
+            <?php endif; ?>
+
+            <div class="buttons">
+                <?php if ($hero_button_primary_text && $hero_button_primary_url) : ?>
+                    <a href="<?php echo esc_url($hero_button_primary_url); ?>" class="button purple">
+                        <?php echo esc_html($hero_button_primary_text); ?> ↗
                     </a>
-                </div>
+                <?php endif; ?>
+
+                <?php if ($hero_button_secondary_text && $hero_button_secondary_url) : ?>
+                    <a href="<?php echo esc_url($hero_button_secondary_url); ?>" class="button outline">
+                        <?php echo esc_html($hero_button_secondary_text); ?> →
+                    </a>
+                <?php endif; ?>
             </div>
+        </div>
 
+        <?php if ($image_url) : ?>
             <div class="hero-image">
                 <img
-                    src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1400&q=85"
-                    alt="Professionell inspelningsstudio"
+                    src="<?php echo esc_url($image_url); ?>"
+                    alt="<?php echo esc_attr($image_alt); ?>"
                 >
 
-                <span class="image-label">
-                    01 / STUDIO A · CONTROL ROOM
-                </span>
+                <?php if ($hero_image_label) : ?>
+                    <span class="image-label">
+                        <?php echo esc_html($hero_image_label); ?>
+                    </span>
+                <?php endif; ?>
             </div>
+        <?php endif; ?>
 
-        </div>
-    </section>
+    </div>
+</section>
 
 
     <!-- SERVICES -->
