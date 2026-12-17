@@ -438,9 +438,7 @@ get_header();
                 </div>
 
                 <?php if ($news_button_text): ?>
-                    <a
-                        href="<?php echo esc_url($news_button_url ?: '#news'); ?>"
-                        class="button outline">
+                    <a href="<?php echo esc_url($news_button_url ?: '#news'); ?>" class="button outline">
                         <?php echo esc_html($news_button_text); ?> →
                     </a>
                 <?php endif; ?>
@@ -531,27 +529,41 @@ get_header();
     </section>
 
     <!-- CONTACT -->
+    <?php
+    $contact_eyebrow = get_field('contact_eyebrow');
+    $contact_heading = get_field('contact_heading');
+    $contact_description = get_field('contact_description');
+    $contact_button_text = get_field('contact_button_text');
+    $contact_email = get_field('contact_email');
+    ?>
+
     <section class="contact-section" id="contact">
         <div class="container contact-box">
-
             <div>
-                <p class="eyebrow">05 / LET'S WORK TOGETHER</p>
+                <?php if ($contact_eyebrow): ?>
+                    <p class="eyebrow">
+                        <?php echo esc_html($contact_eyebrow); ?>
+                    </p>
+                <?php endif; ?>
 
-                <h2>
-                    READY TO CREATE<br>
-                    SOMETHING GREAT?
-                </h2>
+                <?php if ($contact_heading): ?>
+                    <h2>
+                        <?php echo nl2br(esc_html($contact_heading)); ?>
+                    </h2>
+                <?php endif; ?>
 
-                <p>
-                    Tell us about your project and let's bring
-                    your music to life.
-                </p>
+                <?php if ($contact_description): ?>
+                    <p>
+                        <?php echo esc_html($contact_description); ?>
+                    </p>
+                <?php endif; ?>
             </div>
 
-            <a href="mailto:info@soundstudio.se" class="button purple">
-                GET IN TOUCH ↗
-            </a>
-
+            <?php if ($contact_button_text && $contact_email): ?>
+                <a href="<?php echo esc_url('mailto:' . sanitize_email($contact_email)); ?>" class="button purple">
+                    <?php echo esc_html($contact_button_text); ?> ↗
+                </a>
+            <?php endif; ?>
         </div>
     </section>
 
