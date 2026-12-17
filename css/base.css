@@ -1,0 +1,128 @@
+/* =================================
+   SOUND STUDIO – BASE STYLES
+================================= */
+
+/* färger */
+
+:root {
+    --bg: #101014;
+    --bg-light: #17171d;
+    --card: #1d1d25;
+    --purple: #a16bf5;
+    --purple-light: #bd98ff;
+    --white: #f7f6fa;
+    --text: #aaa8b2;
+    --border: #2b2a33;
+}
+
+/* reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* grund */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1160px;
+    margin: auto;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+h1, h2 {
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+p {
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* huvudsektioner */
+
+.section {
+    padding: 90px 0;
+}
+
+/* eyebrow text */
+
+.eyebrow {
+    color: var(--purple-light);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* knappar */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 37px;
+    padding: 0 15px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 3px;
+    transition: .25s;
+}
+
+.purple {
+    background: var(--purple);
+    color: white;
+}
+
+.purple:hover {
+    background: #8750dc;
+}
+
+.outline {
+    border: 1px solid #45434e;
+    color: white;
+}
+
+.outline:hover {
+    border-color: var(--purple);
+    color: var(--purple-light);
+}
+
+/* accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 4px;
+}
