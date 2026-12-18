@@ -238,3 +238,33 @@
         transition-duration: .01ms !important;
     }
 }
+
+/* =================================
+   SERVICES – MOBIL
+================================= */
+
+@media (max-width: 650px) {
+
+    .services-hero {
+        padding: 40px 0 20px;
+    }
+
+    .services-hero .eyebrow {
+        margin-bottom: 18px;
+    }
+
+    .services-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .services-hero-grid h1 {
+        font-size: 42px;
+        line-height: .95;
+        letter-spacing: -2px;
+    }
+
+    .services-list {
+        padding: 20px 0 60px;
+    }
+}

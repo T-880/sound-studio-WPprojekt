@@ -41,7 +41,15 @@ $cta_button_url = get_field('services_cta_button_url', $page_id);
 
                 <?php if ($hero_heading): ?>
                     <h1>
-                        <?php echo nl2br(esc_html($hero_heading)); ?>
+                        <?php
+                        $hero_heading_lines = preg_split('/\r\n|\r|\n/', trim($hero_heading));
+                        ?>
+
+                        <?php echo esc_html($hero_heading_lines[0]); ?>
+
+                        <?php if (!empty($hero_heading_lines[1])): ?>
+                            <span><?php echo esc_html($hero_heading_lines[1]); ?></span>
+                        <?php endif; ?>
                     </h1>
                 <?php endif; ?>
 
@@ -82,8 +90,6 @@ $cta_button_url = get_field('services_cta_button_url', $page_id);
                         $service_number = get_field('service_number');
                         $service_short_description = get_field('service_short_description');
                         $service_category = get_field('service_category');
-                        $service_button_text = get_field('service_button_text');
-                        $service_button_url = get_field('service_button_url');
                         ?>
 
                         <article class="services-page-card">
@@ -96,21 +102,13 @@ $cta_button_url = get_field('services_cta_button_url', $page_id);
 
                             <div class="services-page-card-content">
 
-                                <div class="services-page-card-meta">
-
-                                    <?php if ($service_number): ?>
+                                <?php if ($service_number): ?>
+                                    <div class="services-page-card-meta">
                                         <span>
-                                            <?php echo esc_html($service_number); ?>
+                                            <?php echo esc_html($service_number); ?> /
                                         </span>
-                                    <?php endif; ?>
-
-                                    <?php if ($service_category): ?>
-                                        <span>
-                                            <?php echo esc_html($service_category); ?>
-                                        </span>
-                                    <?php endif; ?>
-
-                                </div>
+                                    </div>
+                                <?php endif; ?>
 
                                 <h2>
                                     <?php the_title(); ?>
@@ -122,10 +120,10 @@ $cta_button_url = get_field('services_cta_button_url', $page_id);
                                     </p>
                                 <?php endif; ?>
 
-                                <?php if ($service_button_text && $service_button_url): ?>
-                                    <a class="button outline" href="<?php echo esc_url($service_button_url); ?>">
-                                        <?php echo esc_html($service_button_text); ?> ↗
-                                    </a>
+                                <?php if ($service_category): ?>
+                                    <div class="services-page-card-category">
+                                        <?php echo esc_html($service_category); ?>
+                                    </div>
                                 <?php endif; ?>
 
                             </div>
