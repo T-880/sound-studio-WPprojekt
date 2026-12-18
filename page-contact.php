@@ -25,66 +25,75 @@ $form_shortcode = get_field('contact_form_shortcode');
 
     <div class="container contact-layout">
 
-        <section class="contact-info">
+        <!-- VÄNSTERKOLUMN -->
+        <div class="contact-left-column">
 
-            <?php if ($eyebrow): ?>
-                <p class="eyebrow">
-                    <?php echo esc_html($eyebrow); ?>
-                </p>
-            <?php endif; ?>
+            <section class="contact-info">
 
-            <?php if ($heading): ?>
-                <?php
-                $heading_lines = explode("\n", str_replace("\r", '', $heading));
-                ?>
-
-                <h1>
-                    <?php echo esc_html($heading_lines[0]); ?>
-
-                    <?php if (!empty($heading_lines[1])): ?>
-                        <br>
-                        <span><?php echo esc_html($heading_lines[1]); ?></span>
-                    <?php endif; ?>
-                </h1>
-            <?php endif; ?>
-
-            <?php if ($intro): ?>
-                <p class="contact-intro">
-                    <?php echo esc_html($intro); ?>
-                </p>
-            <?php endif; ?>
-
-            <div class="contact-divider"></div>
-
-            <div class="contact-email">
-
-                <?php if ($email_eyebrow): ?>
+                <?php if ($eyebrow): ?>
                     <p class="eyebrow">
-                        <?php echo esc_html($email_eyebrow); ?>
+                        <?php echo esc_html($eyebrow); ?>
                     </p>
                 <?php endif; ?>
 
-                <?php if ($email): ?>
-                    <a href="mailto:<?php echo esc_attr($email); ?>">
-                        <?php echo esc_html($email); ?>
-                    </a>
+                <?php if ($heading): ?>
+                    <?php
+                    $heading_lines = explode("\n", str_replace("\r", '', $heading));
+                    ?>
+
+                    <h1>
+                        <?php echo esc_html($heading_lines[0]); ?>
+
+                        <?php if (!empty($heading_lines[1])): ?>
+                            <br>
+                            <span><?php echo esc_html($heading_lines[1]); ?></span>
+                        <?php endif; ?>
+                    </h1>
                 <?php endif; ?>
 
-                <?php if ($email_note): ?>
-                    <p><?php echo esc_html($email_note); ?></p>
+                <?php if ($intro): ?>
+                    <p class="contact-intro">
+                        <?php echo esc_html($intro); ?>
+                    </p>
                 <?php endif; ?>
 
-            </div>
+                <div class="contact-divider"></div>
+
+                <div class="contact-email">
+
+                    <?php if ($email_eyebrow): ?>
+                        <p class="eyebrow">
+                            <?php echo esc_html($email_eyebrow); ?>
+                        </p>
+                    <?php endif; ?>
+
+                    <?php if ($email): ?>
+                        <a href="mailto:<?php echo esc_attr($email); ?>">
+                            <?php echo esc_html($email); ?>
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if ($email_note): ?>
+                        <p><?php echo esc_html($email_note); ?></p>
+                    <?php endif; ?>
+
+                </div>
+
+            </section>
 
             <?php if ($studio_image): ?>
                 <div class="contact-studio-image">
-                    <img src="<?php echo esc_url($studio_image['url']); ?>"
-                        alt="<?php echo esc_attr($studio_image_alt ?: $studio_image['alt']); ?>">
+                    <img
+                        src="<?php echo esc_url($studio_image['url']); ?>"
+                        alt="<?php echo esc_attr($studio_image_alt ?: $studio_image['alt']); ?>"
+                    >
                 </div>
             <?php endif; ?>
 
-        </section>
+        </div>
 
+
+        <!-- HÖGERKOLUMN -->
         <section class="contact-form-section">
 
             <?php if ($form_heading): ?>
