@@ -40,9 +40,18 @@
 
             </nav>
 
-            <a href="<?php echo esc_url(home_url('/#contact')); ?>" class="small-button">
-                BOOK A SESSION ↗
-            </a>
+            <?php
+            $front_page_id = get_option('page_on_front');
+
+            $header_button_text = get_field('header_button_text', $front_page_id);
+            $header_button_url = get_field('header_button_url', $front_page_id);
+            ?>
+
+            <?php if ($header_button_text && $header_button_url): ?>
+                <a href="<?php echo esc_url($header_button_url); ?>" class="small-button">
+                    <?php echo esc_html($header_button_text); ?> ↗
+                </a>
+            <?php endif; ?>
 
             <button class="menu-toggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="primary-menu">
 
