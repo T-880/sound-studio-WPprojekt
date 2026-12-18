@@ -1,3 +1,17 @@
+<?php
+$front_page_id = get_option('page_on_front');
+
+$footer_description = get_field('footer_description', $front_page_id);
+$footer_email = get_field('footer_email', $front_page_id);
+$footer_contact_text = get_field('footer_contact_text', $front_page_id);
+$footer_instagram_url = get_field('footer_instagram_url', $front_page_id);
+$footer_facebook_url = get_field('footer_facebook_url', $front_page_id);
+$footer_youtube_url = get_field('footer_youtube_url', $front_page_id);
+$footer_bottom_tagline = get_field('footer_bottom_tagline', $front_page_id);
+
+$footer_contact_url = get_field('header_button_url', $front_page_id);
+?>
+
 <footer class="footer">
 
     <div class="container footer-grid">
@@ -5,14 +19,21 @@
         <!-- LOGOTYP OCH BESKRIVNING -->
         <div>
 
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="logo">
-                <span>◈</span> SOUND STUDIO
-            </a>
+            <div class="logo">
+                <?php if (has_custom_logo()) : ?>
+                    <?php the_custom_logo(); ?>
+                <?php else : ?>
+                    <a href="<?php echo esc_url(home_url('/')); ?>">
+                        <span>◈</span> SOUND STUDIO
+                    </a>
+                <?php endif; ?>
+            </div>
 
-            <p>
-                Recording, production, mixing and mastering.
-                Bringing creative ideas to life through professional sound.
-            </p>
+            <?php if ($footer_description) : ?>
+                <p>
+                    <?php echo esc_html($footer_description); ?>
+                </p>
+            <?php endif; ?>
 
         </div>
 
@@ -22,10 +43,14 @@
 
             <h4>EXPLORE</h4>
 
-            <a href="<?php echo esc_url(home_url('/#home')); ?>">Home</a>
-            <a href="<?php echo esc_url(home_url('/#about')); ?>">About us</a>
-            <a href="<?php echo esc_url(home_url('/#services')); ?>">Services</a>
-            <a href="<?php echo esc_url(home_url('/#studio')); ?>">The studio</a>
+            <?php
+            wp_nav_menu(array(
+                'theme_location' => 'footer',
+                'container'      => false,
+                'menu_class'     => 'footer-menu',
+                'fallback_cb'    => false
+            ));
+            ?>
 
         </div>
 
@@ -35,9 +60,17 @@
 
             <h4>CONTACT</h4>
 
-            <a href="<?php echo esc_url(home_url('/#contact')); ?>">Get in touch</a>
-            <a href="<?php echo esc_url(home_url('/#contact')); ?>">Book a session</a>
-            <a href="mailto:info@soundstudio.se">Email us</a>
+            <?php if ($footer_contact_text && $footer_contact_url) : ?>
+                <a href="<?php echo esc_url($footer_contact_url); ?>">
+                    <?php echo esc_html($footer_contact_text); ?>
+                </a>
+            <?php endif; ?>
+
+            <?php if ($footer_email) : ?>
+                <a href="mailto:<?php echo esc_attr(sanitize_email($footer_email)); ?>">
+                    EMAIL US
+                </a>
+            <?php endif; ?>
 
         </div>
 
@@ -47,9 +80,23 @@
 
             <h4>FOLLOW US</h4>
 
-            <a href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="#" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-            <a href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            <?php if ($footer_instagram_url) : ?>
+                <a href="<?php echo esc_url($footer_instagram_url); ?>" target="_blank" rel="noopener noreferrer">
+                    Instagram ↗
+                </a>
+            <?php endif; ?>
+
+            <?php if ($footer_facebook_url) : ?>
+                <a href="<?php echo esc_url($footer_facebook_url); ?>" target="_blank" rel="noopener noreferrer">
+                    Facebook ↗
+                </a>
+            <?php endif; ?>
+
+            <?php if ($footer_youtube_url) : ?>
+                <a href="<?php echo esc_url($footer_youtube_url); ?>" target="_blank" rel="noopener noreferrer">
+                    YouTube ↗
+                </a>
+            <?php endif; ?>
 
         </div>
 
@@ -61,12 +108,14 @@
 
         <p>
             © <?php echo esc_html(wp_date('Y')); ?>
-            SOUND STUDIO. ALL RIGHTS RESERVED.
+            <?php echo esc_html(get_bloginfo('name')); ?>. ALL RIGHTS RESERVED.
         </p>
 
-        <p>
-            RECORDING · PRODUCTION · MIXING · MASTERING
-        </p>
+        <?php if ($footer_bottom_tagline) : ?>
+            <p>
+                <?php echo esc_html($footer_bottom_tagline); ?>
+            </p>
+        <?php endif; ?>
 
     </div>
 

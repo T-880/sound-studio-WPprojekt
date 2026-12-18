@@ -70,3 +70,27 @@
     font-size: 8px;
     letter-spacing: .8px;
 }
+
+/* Footer navigation menu */
+.footer-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-menu li {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.footer-menu a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: inherit;
+    transition: color 0.3s ease;
+}
+
+.footer-menu a:hover {
+    color: #b69aff;
+}
