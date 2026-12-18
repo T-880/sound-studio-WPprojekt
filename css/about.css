@@ -154,3 +154,141 @@
 .team-bio {
     font-size: 10px;
 }
+
+/* =================================
+   3. THE SPACE
+================================= */
+
+.about-space {
+    background: var(--bg);
+}
+
+/* Sektionens introduktion */
+
+.about-space > .container > .eyebrow {
+    margin-bottom: 25px;
+}
+
+/* Huvudlayout */
+
+.about-space-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* Studiobilden */
+
+.about-space-image {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+}
+
+.about-space-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Bildtext */
+
+.about-space-image .image-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 13px;
+    background: rgba(10, 10, 15, .8);
+    color: white;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* Textinnehåll */
+
+.about-space-content h2 {
+    font-size: clamp(36px, 4.5vw, 55px);
+    line-height: .95;
+    letter-spacing: -3px;
+    margin-bottom: 22px;
+}
+
+.about-space-content > p:not(.space-features) {
+    max-width: 390px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+/* Studioutrustning och faciliteter */
+
+.about-space-content .space-features {
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+    color: var(--purple-light);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 2;
+}
+
+/* =================================
+   4. CONTACT 
+================================= */
+
+.about-cta {
+    padding: 0 0 75px;
+}
+
+/* CTA-box – samma layout som startsidan */
+
+.about-cta-box {
+    min-height: 205px;
+    padding: 35px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background:
+        radial-gradient(
+            ellipse at 82% 50%,
+            #51317c 0%,
+            transparent 45%
+        ),
+        #21152f;
+
+    border: 1px solid #38264d;
+}
+
+/* Textinnehåll */
+
+.about-cta-content {
+    flex: 1;
+}
+
+.about-cta-content .eyebrow {
+    margin-bottom: 13px;
+}
+
+.about-cta-content h2 {
+    font-size: clamp(29px, 3.5vw, 40px);
+    line-height: 1.02;
+    margin-bottom: 0;
+}
+
+.about-cta-content p:not(.eyebrow) {
+    margin-top: 12px;
+    font-size: 10px;
+}
+
+/* Knapp */
+
+.about-cta-box .button {
+    flex-shrink: 0;
+}

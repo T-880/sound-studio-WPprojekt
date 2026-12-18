@@ -243,9 +243,11 @@ $get_about_image_url = function ($image) {
     </section>
 
 
-    <!-- 04 / CONTACT CTA -->
-    <section class="about-cta section">
-        <div class="container about-cta-box">
+<!-- 04 / CONTACT -->
+<section class="about-cta section">
+    <div class="container about-cta-box">
+
+        <div class="about-cta-content">
 
             <?php if ($cta_eyebrow) : ?>
                 <p class="eyebrow">
@@ -265,14 +267,16 @@ $get_about_image_url = function ($image) {
                 </p>
             <?php endif; ?>
 
-            <?php if ($cta_button_text && $cta_button_url) : ?>
-                <a class="button purple" href="<?php echo esc_url($cta_button_url); ?>">
-                    <?php echo esc_html($cta_button_text); ?> ↗
-                </a>
-            <?php endif; ?>
-
         </div>
-    </section>
+
+        <?php if ($cta_button_text && $cta_button_url) : ?>
+            <a class="button purple" href="<?php echo esc_url($cta_button_url); ?>">
+                <?php echo esc_html($cta_button_text); ?> ↗
+            </a>
+        <?php endif; ?>
+
+    </div>
+</section>
 
 </main>
 
