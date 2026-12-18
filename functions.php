@@ -78,7 +78,8 @@ function sound_studio_enqueue_styles() {
         'about'      => '/css/about.css',
         'services'   => '/css/services.css',
         'studio'     => '/css/studio.css',
-        'news'       => '/css/news.css'
+        'news'       => '/css/news.css',
+        'single'     => '/css/single.css'
     );
 
     // Laddar CSS-filerna i rätt ordning.
