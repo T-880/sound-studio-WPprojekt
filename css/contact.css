@@ -1,0 +1,81 @@
+/* ==============================
+   CONTACT PAGE
+============================== */
+
+.contact-page {
+    padding: 80px 0 100px;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 90px;
+    align-items: start;
+}
+
+/* LEFT COLUMN */
+
+.contact-info {
+    max-width: 580px;
+}
+
+.contact-info h1 {
+    font-size: clamp(56px, 7vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -4px;
+    margin: 25px 0;
+    font-weight: 700;
+}
+
+.contact-info h1 span {
+    color: var(--purple, #a78bfa);
+}
+
+.contact-intro {
+    max-width: 470px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #b8b5c2;
+}
+
+.contact-divider {
+    width: 100%;
+    height: 1px;
+    background: #302d38;
+    margin: 35px 0;
+}
+
+.contact-email .eyebrow {
+    margin-bottom: 12px;
+}
+
+.contact-email a {
+    display: inline-block;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-email a:hover {
+    color: var(--purple, #a78bfa);
+}
+
+.contact-email p:last-child {
+    color: #92909b;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.contact-studio-image {
+    margin-top: 40px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.contact-studio-image img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
