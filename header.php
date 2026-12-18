@@ -15,17 +15,15 @@
     <header class="header">
         <div class="container nav">
 
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="logo">
-                <?php
-                if (has_custom_logo()) {
-                    the_custom_logo();
-                } else {
-                    ?>
+            <?php if (has_custom_logo()): ?>
+                <div class="logo">
+                    <?php the_custom_logo(); ?>
+                </div>
+            <?php else: ?>
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="logo">
                     <span>◈</span> SOUND STUDIO
-                    <?php
-                }
-                ?>
-            </a>
+                </a>
+            <?php endif; ?>
 
             <nav class="main-navigation" aria-label="Huvudmeny">
 
