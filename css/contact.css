@@ -187,3 +187,95 @@
     background: #211e28;
     color: #ffffff;
 }
+
+/* ==============================
+   CONTACT FORM BUTTON
+============================== */
+
+.contact-form-section .ss-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 15px 24px;
+    background: #a78bfa;
+    border: 1px solid #a78bfa;
+    border-radius: 3px;
+    color: #17151d;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-form-section .ss-submit:hover {
+    background: #bba7ff;
+    border-color: #bba7ff;
+}
+
+/* ==============================
+   CONTACT FORM FEEDBACK
+============================== */
+
+.contact-form-section .wpcf7-not-valid-tip {
+    display: block;
+    margin-top: 6px;
+    color: #ff8585;
+    font-size: 12px;
+}
+
+.contact-form-section .wpcf7-response-output {
+    margin: 20px 0 0;
+    padding: 14px;
+    border: 1px solid #a78bfa;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.contact-form-section .wpcf7 form.invalid .wpcf7-response-output,
+.contact-form-section .wpcf7 form.unaccepted .wpcf7-response-output {
+    border-color: #ff8585;
+}
+
+.contact-form-section .wpcf7 form.sent .wpcf7-response-output {
+    border-color: #8bd5a5;
+}
+
+/* Loading state */
+
+.contact-form-section .ss-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ==============================
+   CONTACT FORM - COMPACT SPACING
+============================== */
+
+.contact-form-section {
+    padding: 36px;
+}
+
+.contact-form-section .ss-form {
+    gap: 20px;
+}
+
+.contact-form-section .contact-form-divider {
+    margin: 24px 0;
+}
+
+.contact-form-section .ss-form-group textarea {
+    min-height: 138px;
+}
+
+.contact-form-section .ss-submit {
+    min-height: 50px;
+}
+
+.contact-form-section {
+    padding-bottom: 27px;
+}
