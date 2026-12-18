@@ -75,7 +75,8 @@ function sound_studio_enqueue_styles() {
         'front-page' => '/css/front-page.css',
         'footer'     => '/css/footer.css',
         'responsive' => '/css/responsive.css',
-        'about'      => '/css/about.css'
+        'about'      => '/css/about.css',
+        'services'   => '/css/services.css'
     );
 
     // Laddar CSS-filerna i rätt ordning.
